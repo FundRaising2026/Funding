@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Barangay Kapatan Rise Again</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#08111f;color:#fff;overflow-x:hidden}
+a{text-decoration:none}
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero:before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.hero-bg{position:absolute;inset:-10%;background:url('background-earthquake.jpg') center/cover no-repeat;will-change:transform}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:20px}
+.badge{display:inline-block;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+h1{font-size:clamp(3rem,8vw,6rem);margin:20px 0}
+.hero p{font-size:1.2rem;line-height:1.8}
+.btn{display:inline-block;margin-top:30px;padding:18px 34px;background:#dc2626;color:#fff;border-radius:999px;font-weight:800}
+.section{padding:100px 8%}
+.section h2{text-align:center;font-size:3rem;margin-bottom:20px}
+.section p.lead{text-align:center;max-width:900px;margin:0 auto 50px;color:#cbd5e1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.05);padding:25px;border-radius:20px;backdrop-filter:blur(10px)}
+.parallax{height:70vh;background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:center;justify-content:center;text-align:center}
+.overlay{background:rgba(0,0,0,.55);padding:30px;border-radius:20px;max-width:800px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gallery img{width:100%;height:260px;object-fit:cover;border-radius:16px;cursor:pointer}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);align-items:center;justify-content:center;z-index:9999}
+.lightbox img{max-width:92%;max-height:92%}
+.floating{position:fixed;right:20px;bottom:20px;background:#dc2626;color:#fff;padding:16px 22px;border-radius:999px;font-weight:800;z-index:999}
+footer{padding:40px;text-align:center;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<a class="floating" target="_blank" href="https://gofund.me/22d4fc967">❤️ Donate</a>
+
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<div class="badge">EARTHQUAKE RELIEF • BARANGAY KAPATAN</div>
+<h1>Help Barangay Kapatan Rise Again</h1>
+<p>Families need clean water, food, and temporary shelter after the devastating earthquake. Your donation helps affected families recover and rebuild.</p>
+<a class="btn" target="_blank" href="https://gofund.me/22d4fc967">Donate Through GoFundMe</a>
+</div>
+</section>
+
+<section class="section">
+<h2>Why Help Is Needed</h2>
+<p class="lead">This website documents the impact on Barangay Kapatan, Glan, Sarangani, and nearby communities using real photographs from affected areas.</p>
+<div class="cards">
+<div class="card"><h3>💧 Water</h3><p>Clean drinking water remains a critical need.</p></div>
+<div class="card"><h3>🍚 Food</h3><p>Emergency food supplies help families through recovery.</p></div>
+<div class="card"><h3>🏠 Shelter</h3><p>Temporary shelter materials are urgently needed.</p></div>
+</div>
+</section>
+
+<section class="parallax" style="background-image:url('5.jpg')">
+<div class="overlay"><h2>Water Cannot Wait</h2><p>Every contribution helps provide drinking water to families affected by the disaster.</p></div>
+</section>
+
+<section class="parallax" style="background-image:url('12.jpg')">
+<div class="overlay"><h2>Food For Families</h2><p>Support emergency food assistance and essential supplies.</p></div>
+</section>
+
+<section class="parallax" style="background-image:url('21.jpg')">
+<div class="overlay"><h2>Temporary Shelter</h2><p>Help families secure safe shelter while recovery continues.</p></div>
+</section>
+
+<section class="section">
+<h2>Photo Gallery</h2>
+<p class="lead">Images from Kapatan, Glan, General Santos City, and neighboring affected areas.</p>
+<div class="gallery" id="gallery"></div>
+</section>
+
+<section class="section" style="text-align:center">
+<h2>Every Donation Makes A Difference</h2>
+<p class="lead">Whether large or small, your support helps affected families access essentials and begin rebuilding.</p>
+<a class="btn" target="_blank" href="https://gofund.me/22d4fc967">Donate Now</a>
+</section>
+
+<footer>Barangay Kapatan Earthquake Relief Fund</footer>
+
+<div class="lightbox" id="lightbox"><img id="lbimg"></div>
+
+<script>
+const bg=document.querySelector('.hero-bg');
+window.addEventListener('scroll',()=>{
+ bg.style.transform='translateY('+(window.scrollY*0.35)+'px)';
+});
+
+const g=document.getElementById('gallery');
+for(let i=1;i<=30;i++){
+ let img=document.createElement('img');
+ img.src=i+'.jpg';
+ img.onclick=()=>{
+   document.getElementById('lightbox').style.display='flex';
+   document.getElementById('lbimg').src=img.src;
+ };
+ g.appendChild(img);
+}
+document.getElementById('lightbox').onclick=()=>{
+ document.getElementById('lightbox').style.display='none';
+}
+</script>
+</body>
+</html>
